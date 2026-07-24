@@ -234,18 +234,23 @@ stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
 stage.addEventListener("pointerleave", endDrag);
 
-/* wheel over the stage → rotate; releases at the ends so the page can scroll on */
+/* wheel over the stage → rotate. The gallery is an endless loop: it never stops
+   at the first or last piece, it wraps around in both directions. While the
+   pointer is over the stage the page never scrolls vertically — move the cursor
+   off the gallery to continue down the page. */
 let wheelLock = false;
-stage.addEventListener("wheel", (e) => {
-  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  if (Math.abs(d) < 6) return;
-  const atEnd = (d > 0 && active === N - 1) || (d < 0 && active === 0);
-  if (atEnd) return;                 // let the page keep scrolling
-  e.preventDefault();
+function stepFromWheel(dir) {
   if (wheelLock) return;
   wheelLock = true;
-  d > 0 ? next() : prev();
-  setTimeout(() => (wheelLock = false), 380);
+  dir > 0 ? next() : prev();
+  setTimeout(() => (wheelLock = false), 420);
+}
+stage.addEventListener("wheel", (e) => {
+  const dx = e.deltaX, dy = e.deltaY;
+  const dir = (Math.abs(dx) > Math.abs(dy)) ? Math.sign(dx) : Math.sign(dy);
+  if (dir === 0) return;
+  e.preventDefault();        // trap vertical page scroll while rotating
+  stepFromWheel(dir);
 }, { passive: false });
 
 /* ---------- lightbox ---------- */
