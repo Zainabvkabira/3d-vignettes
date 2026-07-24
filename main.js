@@ -5,10 +5,10 @@
 
 const VIGNETTES = [
   {
-    slug: "burger", kind: "video",
-    title: "Burger Model",
-    tags: "3D · FLUTTER ANIMATE",
-    desc: "A playful, deconstructed burger crafted for a circular carousel vignette in the Flutter Animate showcase."
+    slug: "untitled-2025", kind: "video",
+    title: "g-land",
+    tags: "INTERACTIVE · GSKINNER",
+    desc: "An interactive island reimagining the gskinner workspace as an explorable digital world."
   },
   {
     slug: "membership-card", kind: "video",
@@ -17,10 +17,10 @@ const VIGNETTES = [
     desc: "Built for a FlutterFlow vignette at the FlutterFlow developer conference, 2024."
   },
   {
-    slug: "untitled-2025", kind: "video",
-    title: "g-land",
-    tags: "INTERACTIVE · GSKINNER",
-    desc: "An interactive island reimagining the gskinner workspace as an explorable digital world."
+    slug: "burger", kind: "video",
+    title: "Burger Model",
+    tags: "3D · FLUTTER ANIMATE",
+    desc: "A playful, deconstructed burger crafted for a circular carousel vignette in the Flutter Animate showcase."
   },
   {
     slug: "gradient-blending", kind: "video",
