@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zainab Kabira — 3D Vignettes</title>
+  <meta name="description" content="3D vignettes and interactive web experiences by Zainab Kabira. Available for contract 3D work — from small interactive elements to full immersive builds." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Zainab Kabira — 3D Vignettes" />
+  <meta property="og:description" content="Studies in material, light and motion. Available for contract 3D work on the web." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="media/light-streaks.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230A0B0D'/><circle cx='50' cy='50' r='26' fill='none' stroke='%23F2A83B' stroke-width='6'/></svg>" />
+</head>
+<body>
+  <!-- ambient background glow -->
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav">
+    <a class="nav__brand" href="#top">
+      <span class="nav__mark" aria-hidden="true"></span>
+      Zainab Kabira
+    </a>
+    <nav class="nav__links">
+      <a href="#work">Work</a>
+      <a href="#rates">Rates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="status" id="topStatus">
+      <span class="status__dot"></span> Available for contract
+    </span>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="top">
+    <div class="hero__hud" aria-hidden="true">
+      <span>REEL · 2026</span>
+      <span id="hudCount">11 STUDIES</span>
+    </div>
+
+    <div class="hero__inner">
+      <p class="eyebrow reveal" data-d="0">3D / Creative Developer</p>
+      <h1 class="hero__title">
+        <span class="reveal" data-d="1">I build 3D</span>
+        <span class="reveal" data-d="2"><em>moments</em> for</span>
+        <span class="reveal" data-d="3">the web.</span>
+      </h1>
+      <p class="hero__lede reveal" data-d="4">
+        <!-- EDIT ME: your self-introduction goes here -->
+        I'm Zainab — a designer-developer making rendered vignettes: small studies in
+        material, light and motion. I bring that same craft to websites, as immersive
+        full-screen experiences or as the one interactive detail a page is remembered by.
+      </p>
+      <div class="hero__cta reveal" data-d="5">
+        <a class="btn btn--primary" href="#work">View the work</a>
+        <a class="btn btn--ghost" href="#rates">Hire me →</a>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#work" aria-label="Scroll to work">
+      <span>scroll</span>
+      <span class="hero__scrollline"></span>
+    </a>
+  </section>
+
+  <!-- ══ WORK / COVERFLOW ══ -->
+  <section class="work" id="work">
+    <div class="work__head">
+      <p class="eyebrow">Selected vignettes</p>
+      <h2 class="section-title">The gallery</h2>
+      <p class="work__hint">Drag, scroll or use ← → to rotate. Click a piece to open it.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <button class="stage__arrow stage__arrow--prev" id="prevBtn" aria-label="Previous">‹</button>
+      <div class="track" id="track"><!-- cards injected by main.js --></div>
+      <button class="stage__arrow stage__arrow--next" id="nextBtn" aria-label="Next">›</button>
+    </div>
+
+    <!-- active caption -->
+    <div class="caption" id="caption">
+      <div class="caption__meta">
+        <span class="caption__index" id="capIndex">01 / 11</span>
+        <span class="caption__tags" id="capTags"></span>
+      </div>
+      <h3 class="caption__title" id="capTitle"></h3>
+      <p class="caption__desc" id="capDesc"></p>
+      <button class="caption__open" id="capOpen">Open full screen</button>
+    </div>
+
+    <div class="dots" id="dots" role="tablist" aria-label="Choose a vignette"></div>
+  </section>
+
+  <!-- ══ RATES ══ -->
+  <section class="rates" id="rates">
+    <div class="rates__head">
+      <p class="eyebrow">Contract 3D work</p>
+      <h2 class="section-title">Rates</h2>
+      <p class="rates__lede">
+        Available for freelance and contract engagements — bringing 3D and motion into
+        product and marketing sites. Hourly, retainer or fixed-scope. Below are starting
+        points; final quotes depend on complexity, timeline and licensing.
+      </p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier">
+        <p class="tier__num">01</p>
+        <h3 class="tier__name">3D Elements<br/>&amp; Motion</h3>
+        <p class="tier__price"><span>from</span> $65<em>/hr</em></p>
+        <p class="tier__desc">A single crafted 3D detail dropped into an existing site — a rotating product, an animated icon, a hero object, a scroll-reactive accent.</p>
+        <ul class="tier__list">
+          <li>Standalone component</li>
+          <li>Optimised for the web</li>
+          <li>1–2 week turnarounds</li>
+        </ul>
+      </article>
+
+      <article class="tier tier--featured">
+        <p class="tier__num">02</p>
+        <span class="tier__flag">Most requested</span>
+        <h3 class="tier__name">Interactive<br/>Sections</h3>
+        <p class="tier__price"><span>from</span> $85<em>/hr</em></p>
+        <p class="tier__desc">Scroll- and hover-driven 3D moments — product showcases, storytelling sequences, and the interactive centrepiece of a landing page.</p>
+        <ul class="tier__list">
+          <li>Scroll / interaction design</li>
+          <li>Custom shaders &amp; materials</li>
+          <li>Responsive down to mobile</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <p class="tier__num">03</p>
+        <h3 class="tier__name">Full 3D<br/>Experiences</h3>
+        <p class="tier__price"><span>from</span> $110<em>/hr</em></p>
+        <p class="tier__desc">End-to-end immersive builds — bespoke WebGL worlds, configurators and award-calibre experiences, from concept through to shipped site.</p>
+        <ul class="tier__list">
+          <li>Concept &amp; art direction</li>
+          <li>Bespoke WebGL / real-time 3D</li>
+          <li>Performance &amp; QA included</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <footer class="contact" id="contact">
+    <p class="eyebrow">Let's talk</p>
+    <h2 class="contact__title">Let's build something<br/><em>dimensional.</em></h2>
+    <a class="contact__mail" href="mailto:zainabvkabira@gmail.com?subject=3D%20project%20enquiry">zainabvkabira@gmail.com</a>
+    <div class="contact__foot">
+      <span class="status"><span class="status__dot"></span> Available for contract · 2026</span>
+      <span class="contact__credit">Zainab Kabira — 3D Vignettes</span>
+    </div>
+  </footer>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vignette viewer">
+    <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lightbox__stage" id="lbStage"><!-- media injected --></div>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">›</button>
+    <div class="lightbox__info">
+      <span class="lightbox__index" id="lbIndex"></span>
+      <h3 class="lightbox__title" id="lbTitle"></h3>
+      <p class="lightbox__desc" id="lbDesc"></p>
+      <span class="lightbox__tags" id="lbTags"></span>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
