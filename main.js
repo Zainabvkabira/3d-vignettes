@@ -211,25 +211,34 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") prev();
 });
 
-/* drag / swipe — no pointer capture, so a plain click on a card still
-   fires its native click (capture was swallowing the open). Only a real
-   horizontal drag past the threshold flags dragMoved to suppress the click. */
+/* drag / swipe — axis-locked. A horizontal swipe rotates the gallery and the
+   page never scrolls (the stage has touch-action:none). A vertical touch swipe
+   is forwarded to the page so you can still scroll out of the section. No
+   pointer capture, so a plain tap still opens the lightbox. */
 const stage = document.getElementById("stage");
-let dragging = false, startX = 0, dragMoved = false;
+let dragging = false, startX = 0, startY = 0, lastY = 0, axis = null, dragMoved = false;
 stage.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".stage__arrow")) return; // let arrow buttons click
-  dragging = true; startX = e.clientX; dragMoved = false;
+  dragging = true; startX = e.clientX; startY = e.clientY; lastY = e.clientY;
+  axis = null; dragMoved = false;
 });
 stage.addEventListener("pointermove", (e) => {
   if (!dragging) return;
   const dx = e.clientX - startX;
-  if (Math.abs(dx) > 55) {
+  const dyTotal = e.clientY - startY;
+  if (!axis) {                                   // lock the axis on first real movement
+    if (Math.abs(dx) < 8 && Math.abs(dyTotal) < 8) return;
+    axis = Math.abs(dx) >= Math.abs(dyTotal) ? "x" : "y";
+  }
+  if (axis === "x") {                            // horizontal → rotate, page stays put
+    if (Math.abs(dx) > 50) { dragMoved = true; dx < 0 ? next() : prev(); startX = e.clientX; }
+  } else if (e.pointerType !== "mouse") {        // vertical touch → scroll the page
+    window.scrollBy({ top: lastY - e.clientY, behavior: "instant" }); // instant, no smooth lag
+    lastY = e.clientY;
     dragMoved = true;
-    dx < 0 ? next() : prev();
-    startX = e.clientX;
   }
 });
-function endDrag() { dragging = false; setTimeout(() => (dragMoved = false), 50); }
+function endDrag() { dragging = false; axis = null; setTimeout(() => (dragMoved = false), 50); }
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
 stage.addEventListener("pointerleave", endDrag);
