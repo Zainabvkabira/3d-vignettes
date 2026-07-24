@@ -96,7 +96,7 @@ const cards = VIGNETTES.map((v, i) => {
     <div class="card__media">${mediaHTML}</div>
     <div class="card__vhs"></div>
     <span class="card__badge">${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}</span>
-    <div class="card__play"><span></span></div>`;
+    <span class="card__expand" aria-hidden="true">⤢<i>Open</i></span>`;
   track.appendChild(card);
   return card;
 });
@@ -211,35 +211,28 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") prev();
 });
 
-/* drag / swipe — capture only once a real drag starts, so clicks on the
-   arrows and cards inside the stage still register normally */
+/* drag / swipe — no pointer capture, so a plain click on a card still
+   fires its native click (capture was swallowing the open). Only a real
+   horizontal drag past the threshold flags dragMoved to suppress the click. */
 const stage = document.getElementById("stage");
-let dragging = false, captured = false, startX = 0, pointerId = null, dragMoved = false;
+let dragging = false, startX = 0, dragMoved = false;
 stage.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".stage__arrow")) return; // let arrow buttons click
-  dragging = true; captured = false; startX = e.clientX; pointerId = e.pointerId; dragMoved = false;
+  dragging = true; startX = e.clientX; dragMoved = false;
 });
 stage.addEventListener("pointermove", (e) => {
   if (!dragging) return;
   const dx = e.clientX - startX;
-  if (!captured && Math.abs(dx) > 8) {
-    captured = true;
-    try { stage.setPointerCapture(pointerId); } catch (_) {}
-  }
-  if (Math.abs(dx) > 60) {
+  if (Math.abs(dx) > 55) {
     dragMoved = true;
     dx < 0 ? next() : prev();
     startX = e.clientX;
   }
 });
-function endDrag() {
-  dragging = false;
-  if (captured && pointerId != null) { try { stage.releasePointerCapture(pointerId); } catch (_) {} }
-  captured = false;
-  setTimeout(() => (dragMoved = false), 40);
-}
+function endDrag() { dragging = false; setTimeout(() => (dragMoved = false), 50); }
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("pointerleave", endDrag);
 
 /* wheel over the stage → rotate; releases at the ends so the page can scroll on */
 let wheelLock = false;
