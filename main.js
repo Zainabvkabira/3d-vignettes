@@ -23,6 +23,30 @@ const VIGNETTES = [
     desc: "A playful, deconstructed burger crafted for a circular carousel vignette in the Flutter Animate showcase."
   },
   {
+    slug: "vision-pro-ring", kind: "video",
+    title: "Vision Pro — Ring",
+    tags: "PRODUCT · UI CONCEPT",
+    desc: "A spatial UI concept — a ring interface rendered for an Apple Vision Pro-style interaction. Product motion meets 3D."
+  },
+  {
+    slug: "dungeon", kind: "video",
+    title: "The Dungeon",
+    tags: "REAL-TIME · GAME EXPERIMENT",
+    desc: "A real-time game experiment: lantern light, damp stone and shadow. Exploring atmosphere inside an interactive scene."
+  },
+  {
+    slug: "digital-innovators", kind: "video",
+    title: "Digital Innovators",
+    tags: "BRAND · MOTION",
+    desc: "A brand motion piece — type, form and light working together. A short study made to feel confident and kinetic."
+  },
+  {
+    slug: "desk-frame", kind: "video",
+    title: "3D-Printed Desk Frame",
+    tags: "PRODUCT VIZ",
+    desc: "A product visualisation of a 3D-printed desk frame, turning slowly under studio lighting to show off form and finish."
+  },
+  {
     slug: "gradient-blending", kind: "video",
     title: "Gradient Blending",
     tags: "SHADER · MATERIAL STUDY",
@@ -39,30 +63,6 @@ const VIGNETTES = [
     title: "Modern Dystopia",
     tags: "ENVIRONMENT · CINEMATIC",
     desc: "A cinematic environment piece — mood, atmosphere and scale. Testing how far a single camera move can carry a story."
-  },
-  {
-    slug: "dungeon", kind: "video",
-    title: "The Dungeon",
-    tags: "REAL-TIME · GAME EXPERIMENT",
-    desc: "A real-time game experiment: lantern light, damp stone and shadow. Exploring atmosphere inside an interactive scene."
-  },
-  {
-    slug: "vision-pro-ring", kind: "video",
-    title: "Vision Pro — Ring",
-    tags: "PRODUCT · UI CONCEPT",
-    desc: "A spatial UI concept — a ring interface rendered for an Apple Vision Pro-style interaction. Product motion meets 3D."
-  },
-  {
-    slug: "digital-innovators", kind: "video",
-    title: "Digital Innovators",
-    tags: "BRAND · MOTION",
-    desc: "A brand motion piece — type, form and light working together. A short study made to feel confident and kinetic."
-  },
-  {
-    slug: "desk-frame", kind: "video",
-    title: "3D-Printed Desk Frame",
-    tags: "PRODUCT VIZ",
-    desc: "A product visualisation of a 3D-printed desk frame, turning slowly under studio lighting to show off form and finish."
   },
   {
     slug: "donut", kind: "image",
