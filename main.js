@@ -5,6 +5,24 @@
 
 const VIGNETTES = [
   {
+    slug: "burger", kind: "video",
+    title: "Burger Model",
+    tags: "3D · FLUTTER ANIMATE",
+    desc: "A playful, deconstructed burger crafted for a circular carousel vignette in the Flutter Animate showcase."
+  },
+  {
+    slug: "membership-card", kind: "video",
+    title: "Membership Card",
+    tags: "3D UI · FLUTTERFLOW",
+    desc: "Built for a FlutterFlow vignette at the FlutterFlow developer conference, 2024."
+  },
+  {
+    slug: "untitled-2025", kind: "video",
+    title: "g-land",
+    tags: "INTERACTIVE · GSKINNER",
+    desc: "An interactive island reimagining the gskinner workspace as an explorable digital world."
+  },
+  {
     slug: "gradient-blending", kind: "video",
     title: "Gradient Blending",
     tags: "SHADER · MATERIAL STUDY",
@@ -35,18 +53,6 @@ const VIGNETTES = [
     desc: "A spatial UI concept — a ring interface rendered for an Apple Vision Pro-style interaction. Product motion meets 3D."
   },
   {
-    slug: "membership-card", kind: "video",
-    title: "Membership Card",
-    tags: "3D UI · FLUTTERFLOW",
-    desc: "A tactile 3D membership card built as an interface element for a FlutterFlow app — the kind of detail that lifts a product."
-  },
-  {
-    slug: "burger", kind: "video",
-    title: "Burger Model",
-    tags: "PRODUCT · FLUTTER",
-    desc: "A playful, appetising product model created as a 3D vignette for a Flutter app. Clean topology, warm studio light."
-  },
-  {
     slug: "digital-innovators", kind: "video",
     title: "Digital Innovators",
     tags: "BRAND · MOTION",
@@ -63,12 +69,6 @@ const VIGNETTES = [
     title: "Donut Study",
     tags: "STILL · MATERIAL + LIGHT",
     desc: "The classic donut — reimagined as a material and lighting study. A still frame focused on glaze, crumb and soft shadow."
-  },
-  {
-    slug: "untitled-2025", kind: "video",
-    title: "Untitled Study (2025)",   // ← rename me
-    tags: "EXPERIMENT · 2025",
-    desc: "An in-progress study from early 2025. (Placeholder — rename this piece and describe it in main.js.)"
   }
 ];
 
